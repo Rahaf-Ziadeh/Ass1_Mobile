@@ -13,7 +13,7 @@
         android:theme="@style/Theme.Ass1_Mobile">
 
         <!-- Trip Details Activity -->
-        <activity android:name=".TripDetailsActivity" />
+        <activity android:name=".DetailsActivity" />
 
         <!-- Add / Edit Trip Activity -->
         <activity android:name=".ManageTripActivity" />

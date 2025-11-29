@@ -38,7 +38,7 @@ public class TripsAdapter extends RecyclerView.Adapter<TripsAdapter.TripViewHold
         holder.type.setText(trip.getTripType());
 
         holder.itemView.setOnClickListener(v -> {
-            Intent i = new Intent(context, TripDetailsActivity.class);
+            Intent i = new Intent(context, DetailsActivity.class);
             i.putExtra("id", trip.getId());
             context.startActivity(i);
         });

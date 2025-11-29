@@ -6,32 +6,35 @@ import android.content.SharedPreferences;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TripStorage {
 
-    private static final String PREF_NAME = "trip_prefs";
-    private static final String KEY_TRIPS = "trips";
+    private static final String PREFS_FILE = "trip_prefs";
+    private static final String TRIPS_KEY = "trips_key";
 
-    public static void saveTrips(Context context, List<Trip> trips) {
-        SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        Gson gson = new Gson();
-        editor.putString(KEY_TRIPS, gson.toJson(trips));
-        editor.apply();
+    private static SharedPreferences getPrefs(Context ctx) {
+        return ctx.getSharedPreferences(PREFS_FILE, Context.MODE_PRIVATE);
     }
 
-    public static List<Trip> loadTrips(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        String json = prefs.getString(KEY_TRIPS, null);
-        if (json == null) return new ArrayList<>();
+    public static void saveTrips(Context ctx, List<Trip> tripList) {
         Gson gson = new Gson();
-        return gson.fromJson(json, new TypeToken<List<Trip>>(){}.getType());
+        String data = gson.toJson(tripList);
+        getPrefs(ctx).edit().putString(TRIPS_KEY, data).apply();
     }
 
-    public static void clearAll(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        prefs.edit().clear().apply();
+    public static List<Trip> loadTrips(Context ctx) {
+        String data = getPrefs(ctx).getString(TRIPS_KEY, null);
+        if (data == null || data.isEmpty()) return new ArrayList<>();
+
+        Gson gson = new Gson();
+        Type listType = new TypeToken<List<Trip>>() {}.getType();
+        return gson.fromJson(data, listType);
+    }
+
+    public static void clearAllTrips(Context ctx) {
+        getPrefs(ctx).edit().remove(TRIPS_KEY).apply();
     }
 }

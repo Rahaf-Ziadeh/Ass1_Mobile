@@ -42,7 +42,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnClearTrips.setOnClickListener(v -> {
-            TripStorage.clearAll(this);
+            TripStorage.clearAllTrips(this);
+
             searchView.setQuery("", false);
             loadData();
         });
@@ -113,7 +114,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (filteredTrips.isEmpty()) {
             recyclerView.setVisibility(View.GONE);
-            txtNoTrips.setText("No trips found");
+            txtNoTrips.setText("No trips");
             txtNoTrips.setVisibility(View.VISIBLE);
         } else {
             txtNoTrips.setVisibility(View.GONE);
